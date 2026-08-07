@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control de Reclutamiento · Gladiator's Team</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="cabecera-int">
+    <div class="marca">
+      <span class="marca-icono" aria-hidden="true">🎯</span>
+      <div>
+        <h1>Control de Reclutamiento</h1>
+        <p class="marca-sub" id="marcaEquipo">Gladiator's Team</p>
+      </div>
+    </div>
+    <div class="cabecera-acc">
+      <span class="pastilla" id="pastillaModo" hidden>Datos de prueba</span>
+      <button class="btn-sesion" id="btnSesion" type="button">
+        <span class="btn-sesion-rol" id="sesionRol">Invitado</span>
+        <span class="btn-sesion-accion" id="sesionAccion">Entrar</span>
+      </button>
+      <button class="btn-icono" id="btnTema" type="button" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+    </div>
+  </div>
+
+  <nav class="pestanas" role="tablist" aria-label="Secciones">
+    <button class="pestana is-activa" role="tab" data-panel="panel-cargar"       aria-selected="true">Cargar recluta</button>
+    <button class="pestana"           role="tab" data-panel="panel-reclutas"     aria-selected="false">Reclutas</button>
+    <button class="pestana"           role="tab" data-panel="panel-estadisticas" aria-selected="false">Estadísticas</button>
+    <button class="pestana"           role="tab" data-panel="panel-agentes"      aria-selected="false">Agentes</button>
+  </nav>
+</header>
+
+<div class="aviso" id="aviso" aria-live="polite"></div>
+
+<main class="envoltura">
+
+  <!-- ================= PANEL: CARGAR RECLUTA ================= -->
+  <section class="panel is-activa" id="panel-cargar" role="tabpanel">
+
+    <!-- Se muestra si no hay sesión de supervisor -->
+    <div class="tarjeta tarjeta--angosta" id="bloqueoCarga">
+      <div class="tarjeta-cab">
+        <h2>Acceso restringido</h2>
+        <p class="ayuda">
+          Cargar reclutas nuevos está reservado a supervisores, GA, MGA y RGA.
+          Usa el botón <strong>Entrar</strong> del encabezado para identificarte.
+        </p>
+      </div>
+      <div class="acciones">
+        <button class="btn btn-primario" id="btnEntrarDesdeCarga" type="button">Entrar con PIN</button>
+      </div>
+    </div>
+
+    <div id="zonaCarga" hidden>
+      <div class="tarjeta">
+        <div class="tarjeta-cab">
+          <h2 id="tituloFormRecluta">Nuevo recluta</h2>
+          <p class="ayuda">Los campos marcados con <span class="req">*</span> son obligatorios.</p>
+        </div>
+
+        <form id="formRecluta" novalidate>
+          <input type="hidden" id="r_id">
+
+          <div class="rejilla-form">
+            <div class="campo">
+              <label for="r_nombre">Nombre <span class="req">*</span></label>
+              <input type="text" id="r_nombre" autocomplete="off" placeholder="Jorge">
+            </div>
+            <div class="campo">
+              <label for="r_apellido">Apellido <span class="req">*</span></label>
+              <input type="text" id="r_apellido" autocomplete="off" placeholder="López">
+            </div>
+            <div class="campo">
+              <label for="r_telefono">Teléfono <span class="req">*</span></label>
+              <input type="tel" id="r_telefono" inputmode="tel" autocomplete="off" placeholder="(801) 555-0143">
+              <p class="ayuda" id="avisoTelefono" hidden></p>
+            </div>
+            <div class="campo">
+              <label for="r_agente">Agente que refiere <span class="req">*</span></label>
+              <select id="r_agente"></select>
+            </div>
+            <div class="campo">
+              <label for="r_estado">Estado donde vive <span class="req">*</span></label>
+              <select id="r_estado"></select>
+            </div>
+            <div class="campo">
+              <label for="r_urgencia">Urgencia de contacto</label>
+              <select id="r_urgencia"></select>
+            </div>
+            <div class="campo">
+              <label for="r_fecha">Fecha de carga</label>
+              <input type="date" id="r_fecha">
+            </div>
+          </div>
+
+          <div class="campo campo--ancho">
+            <label for="r_comentario">Comentario</label>
+            <textarea id="r_comentario" rows="3"
+              placeholder="Muy interesado, pidió que le llamaran hoy mismo."></textarea>
+          </div>
+
+          <div class="acciones">
+            <button type="submit" class="btn btn-primario" id="btnGuardarRecluta">Cargar recluta</button>
+            <button type="button" class="btn btn-suave" id="btnLimpiarRecluta">Limpiar</button>
+            <button type="button" class="btn btn-suave" id="btnCancelarEdicion" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tarjeta">
+        <div class="tarjeta-cab">
+          <h2>Últimos reclutas cargados</h2>
+          <p class="ayuda">Los 10 más recientes.</p>
+        </div>
+        <div class="tabla-scroll">
+          <table class="tabla" id="tablaRecientes"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL: RECLUTAS ================= -->
+  <section class="panel" id="panel-reclutas" role="tabpanel">
+
+    <div class="filtros">
+      <div class="campo campo--sm">
+        <label for="f_agente">Agente</label>
+        <select id="f_agente"></select>
+      </div>
+      <div class="campo campo--sm">
+        <label for="f_estatus">Estatus</label>
+        <select id="f_estatus"></select>
+      </div>
+      <div class="campo campo--sm">
+        <label for="f_estado">Estado</label>
+        <select id="f_estado"></select>
+      </div>
+      <div class="campo campo--sm">
+        <label for="f_buscar">Buscar</label>
+        <input type="search" id="f_buscar" placeholder="Nombre o teléfono" autocomplete="off">
+      </div>
+      <div class="filtros-acc">
+        <button class="btn btn-suave" id="btnCSV" type="button">Exportar CSV</button>
+      </div>
+    </div>
+
+    <div class="resumen-estatus" id="resumenEstatus"></div>
+
+    <div class="tarjeta">
+      <div class="tarjeta-cab tarjeta-cab--fila">
+        <div>
+          <h2 id="tituloListado">Reclutas</h2>
+          <p class="ayuda" id="subtituloListado"></p>
+        </div>
+        <div class="tarjeta-acc">
+          <label class="interruptor">
+            <input type="checkbox" id="chkAgrupar">
+            <span>Agrupar por agente</span>
+          </label>
+        </div>
+      </div>
+      <div class="tabla-scroll">
+        <table class="tabla tabla--reclutas" id="tablaReclutas"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL: ESTADÍSTICAS ================= -->
+  <section class="panel" id="panel-estadisticas" role="tabpanel">
+
+    <div class="filtros">
+      <div class="campo campo--sm">
+        <label for="s_preset">Periodo</label>
+        <select id="s_preset">
+          <option value="7">Últimos 7 días</option>
+          <option value="30" selected>Últimos 30 días</option>
+          <option value="90">Últimos 90 días</option>
+          <option value="todo">Todo el histórico</option>
+          <option value="custom">Personalizado</option>
+        </select>
+      </div>
+      <div class="campo campo--sm"><label for="s_desde">Desde</label><input type="date" id="s_desde"></div>
+      <div class="campo campo--sm"><label for="s_hasta">Hasta</label><input type="date" id="s_hasta"></div>
+      <div class="filtros-acc">
+        <button class="btn btn-suave" id="btnImprimir" type="button">Imprimir</button>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="rejilla-graficas">
+      <div class="tarjeta">
+        <div class="tarjeta-cab">
+          <h2>Ingreso semanal del equipo</h2>
+          <p class="ayuda">Reclutas cargados por semana, y cuántos llegaron a aprobar el examen.</p>
+        </div>
+        <div class="lienzo" id="graficaSemanal"></div>
+      </div>
+
+      <div class="tarjeta">
+        <div class="tarjeta-cab">
+          <h2>Embudo de conversión</h2>
+          <p class="ayuda">Cuántos reclutas alcanzaron cada etapa del proceso.</p>
+        </div>
+        <div class="lienzo" id="graficaEmbudo"></div>
+      </div>
+
+      <div class="tarjeta">
+        <div class="tarjeta-cab">
+          <h2>Reclutas por agente</h2>
+          <p class="ayuda">Volumen: quién está enviando más gente en el periodo.</p>
+        </div>
+        <div class="lienzo" id="graficaVolumen"></div>
+      </div>
+
+      <div class="tarjeta">
+        <div class="tarjeta-cab">
+          <h2>Efectividad por agente</h2>
+          <p class="ayuda">Porcentaje de sus reclutas que aprobó el examen. Solo agentes con 3 o más.</p>
+        </div>
+        <div class="lienzo" id="graficaEfectividad"></div>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <div class="tarjeta-cab">
+        <h2>Detalle por agente</h2>
+        <p class="ayuda" id="reporteSub"></p>
+      </div>
+      <div class="tabla-scroll">
+        <table class="tabla" id="tablaAgentesStats"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL: AGENTES ================= -->
+  <section class="panel" id="panel-agentes" role="tabpanel">
+
+    <div class="tarjeta tarjeta--angosta" id="bloqueoAgentes">
+      <div class="tarjeta-cab">
+        <h2>Acceso restringido</h2>
+        <p class="ayuda">
+          Administrar el catálogo de agentes requiere PIN de administrador.
+        </p>
+      </div>
+      <div class="acciones">
+        <button class="btn btn-primario" id="btnEntrarDesdeAgentes" type="button">Entrar con PIN</button>
+      </div>
+    </div>
+
+    <div id="zonaAgentes" hidden>
+      <div class="tarjeta">
+        <div class="tarjeta-cab tarjeta-cab--fila">
+          <div>
+            <h2>Agentes</h2>
+            <p class="ayuda" id="conteoAgentes"></p>
+          </div>
+          <div class="tarjeta-acc">
+            <button class="btn btn-primario" id="btnNuevoAgente" type="button">+ Nuevo agente</button>
+          </div>
+        </div>
+        <div class="tabla-scroll">
+          <table class="tabla" id="tablaAgentes"></table>
+        </div>
+      </div>
+
+      <div class="tarjeta" id="zonaPeligro">
+        <div class="tarjeta-cab">
+          <h2>Datos de prueba</h2>
+          <p class="ayuda">Restablece agentes y reclutas de ejemplo a su estado original.</p>
+        </div>
+        <div class="acciones">
+          <button class="btn btn-peligro-suave" id="btnReiniciar" type="button">Reiniciar datos de prueba</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= DIÁLOGO: INICIAR SESIÓN ================= -->
+<dialog class="dialogo" id="dlgSesion">
+  <form id="formSesion">
+    <h3>Identificarte</h3>
+    <p class="dialogo-texto">
+      El PIN determina qué puedes hacer. Ver los reclutas y las estadísticas no
+      requiere PIN.
+    </p>
+    <div class="campo">
+      <label for="s_pin">PIN</label>
+      <input type="password" id="s_pin" inputmode="numeric" autocomplete="current-password" placeholder="••••">
+    </div>
+    <ul class="lista-roles">
+      <li><strong>Supervisor / GA / MGA / RGA</strong> — carga reclutas y corrige sus datos</li>
+      <li><strong>Administrador</strong> — además cambia el estatus del pipeline y administra agentes</li>
+    </ul>
+    <p class="ayuda" id="pistaPines" hidden></p>
+    <div class="acciones acciones--fin">
+      <button type="button" class="btn btn-suave" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn btn-primario">Entrar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ================= DIÁLOGO: CAMBIAR ESTATUS ================= -->
+<dialog class="dialogo" id="dlgEstatus">
+  <form id="formEstatus">
+    <h3>Cambiar estatus</h3>
+    <p class="dialogo-texto" id="estatusRecluta"></p>
+    <div class="campo">
+      <label for="e_estatus">Nuevo estatus</label>
+      <select id="e_estatus"></select>
+    </div>
+    <p class="ayuda" id="estatusHistorial"></p>
+    <div class="acciones acciones--fin">
+      <button type="button" class="btn btn-suave" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn btn-primario">Guardar estatus</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ================= DIÁLOGO: AGENTE ================= -->
+<dialog class="dialogo" id="dlgAgente">
+  <form id="formAgente">
+    <h3 id="dlgAgenteTitulo">Nuevo agente</h3>
+    <input type="hidden" id="ag_id">
+    <div class="campo">
+      <label for="ag_nombre">Nombre completo <span class="req">*</span></label>
+      <input type="text" id="ag_nombre" autocomplete="off" placeholder="Ej. Carlos Méndez">
+    </div>
+    <div class="campo">
+      <label for="ag_equipo">Equipo</label>
+      <input type="text" id="ag_equipo" autocomplete="off" placeholder="Ej. Alfa">
+    </div>
+    <div class="campo campo--check">
+      <label><input type="checkbox" id="ag_activo" checked> Agente activo</label>
+      <p class="ayuda">Los agentes inactivos no aparecen al cargar reclutas nuevos.</p>
+    </div>
+    <div class="acciones acciones--fin">
+      <button type="button" class="btn btn-suave" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn btn-primario">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ================= DIÁLOGO: CONFIRMAR ================= -->
+<dialog class="dialogo" id="dlgConfirmar">
+  <form method="dialog">
+    <h3 id="confTitulo">¿Confirmar?</h3>
+    <p class="dialogo-texto" id="confTexto"></p>
+    <div class="campo campo--check" id="confExtraZona" hidden>
+      <label><input type="checkbox" id="conf_extra"> <span id="confExtraTexto"></span></label>
+    </div>
+    <div class="acciones acciones--fin">
+      <button type="button" class="btn btn-suave" data-cerrar>Cancelar</button>
+      <button type="button" class="btn btn-peligro" id="confOk">Eliminar</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="pie">
+  <span id="pieModo"></span>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
