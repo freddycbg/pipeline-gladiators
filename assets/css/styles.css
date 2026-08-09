@@ -1,36 +1,60 @@
 /* =========================================================================
    styles.css — Control de Reclutamiento · Gladiator's Team
-   Paleta validada para modo claro y oscuro.
+   Misma identidad visual que la página de Seguimiento Diario.
    ========================================================================= */
 
-/* ---------- Tokens ------------------------------------------------------ */
+/* -------------------------------------------------------------------------
+   Colores de marca, muestreados directamente del logo de Gladiator's Team.
+   El navy y el oro son los del emblema; no son aproximaciones.
+   ------------------------------------------------------------------------- */
+:root {
+  --navy-950:  #01091B;
+  --navy-900:  #000F28;
+  --navy-800:  #0A1730;
+  --navy-700:  #14243F;
+  --navy-600:  #1F3454;
+
+  --oro-claro: #FBD577;
+  --oro:       #F6C060;
+  --oro-medio: #D69642;
+  --oro-onda:  #BC7B31;
+  --bronce:    #794414;
+}
 
 :root {
   color-scheme: light;
 
-  --plano:        #f9f9f7;
-  --superficie:   #fcfcfb;
-  --superficie-2: #f2f2ee;
+  /* Fondos deliberadamente suaves: el peso visual lo carga el encabezado. */
+  --plano:        #f7f5f1;
+  --superficie:   #fffefc;
+  --superficie-2: #f3f0ea;
 
-  --tinta:        #0b0b0b;
-  --tinta-2:      #52514e;
-  --tinta-3:      #898781;
+  --tinta:        #10141c;
+  --tinta-2:      #4a5162;
+  --tinta-3:      #6b7280;   /* 4.9:1 sobre la tarjeta — texto de ayuda legible */
 
-  --borde:        rgba(11, 11, 11, 0.10);
-  --borde-fuerte: #c3c2b7;
-  --malla:        #e1e0d9;
+  --borde:        rgba(16, 20, 28, 0.10);
+  --borde-fuerte: #d9d4ca;   /* divisiones y filos: decorativo */
+  --borde-campo:  #8f8a7d;   /* contorno de inputs: 3:1, requisito WCAG 1.4.11 */
+  --malla:        #e6e2d9;
 
-  --acento:       #2a78d6;
-  --acento-alto:  #256abf;
-  --acento-lavado:#eef4fd;
+  /* Azul profundo emparentado con el navy del logo: sirve de acento sin
+     perder contraste, cosa que el oro no logra sobre fondo claro. */
+  --acento:       #1b3e70;
+  --acento-alto:  #122c52;
+  --acento-lavado:#eaf0f8;
 
-  /* Estados fijos: nunca se reutilizan como color de serie. */
+  /* Estados fijos: nunca se reutilizan como color de serie.
+     Tres tonos porque cada uso exige un contraste distinto:
+       --bien        filos y marcas (no texto) → basta 3:1
+       --bien-texto  texto pequeño sobre el lavado → exige 4.5:1
+       --bien-solido fondo del aviso con texto blanco encima → exige 4.5:1 */
   --bien:         #0ca30c;
-  --bien-lavado:  #eaf7ea;
-  --alerta:       #fab219;
-  --alerta-lavado:#fdf4e0;
-  --critico:      #d03b3b;
-  --critico-lav:  #fdeeee;
+  --bien-texto:   #006300;
+  --bien-solido:  #0a7a0a;
+  --bien-lavado:  #eaf6ea;
+  --critico:      #c0392f;
+  --critico-lav:  #fbeeec;
 
   --r-sm: 6px;
   --r-md: 10px;
@@ -40,46 +64,66 @@
   --fuente: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* El modo oscuro toma el navy del propio logo como plano de fondo. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --plano:        #0d0d0d;
-    --superficie:   #1a1a19;
-    --superficie-2: #232322;
-    --tinta:        #ffffff;
-    --tinta-2:      #c3c2b7;
-    --tinta-3:      #898781;
-    --borde:        rgba(255, 255, 255, 0.10);
-    --borde-fuerte: #383835;
-    --malla:        #2c2c2a;
-    --acento:       #3987e5;
-    --acento-alto:  #5598e7;
-    --acento-lavado:#152436;
-    --bien-lavado:  #122a12;
-    --alerta-lavado:#2e2513;
-    --critico-lav:  #2e1a1a;
-    --sombra: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+
+    --plano:        #060c17;
+    --superficie:   #0e1524;
+    --superficie-2: #172033;
+
+    --tinta:        #f4f2ee;
+    --tinta-2:      #b6bcca;
+    --tinta-3:      #7e8595;
+
+    --borde:        rgba(255, 255, 255, 0.09);
+    --borde-fuerte: #2a3448;
+    --borde-campo:  #56637f;
+    --malla:        #1c2537;
+
+    --acento:       #7aa9ea;
+    --acento-alto:  #9bc0f2;
+    --acento-lavado:#14243f;
+
+    /* Sobre el navy oscuro el verde claro ya contrasta de sobra. */
+    --bien-texto:   #3fce3f;
+    --bien-solido:  #0a7a0a;
+    --bien-lavado:  #10241a;
+    --critico:      #e46a5e;
+    --critico-lav:  #2c1714;
+
+    --sombra: 0 1px 2px rgba(0,0,0,.5), 0 4px 16px rgba(0,0,0,.4);
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --plano:        #0d0d0d;
-  --superficie:   #1a1a19;
-  --superficie-2: #232322;
-  --tinta:        #ffffff;
-  --tinta-2:      #c3c2b7;
-  --tinta-3:      #898781;
-  --borde:        rgba(255, 255, 255, 0.10);
-  --borde-fuerte: #383835;
-  --malla:        #2c2c2a;
-  --acento:       #3987e5;
-  --acento-alto:  #5598e7;
-  --acento-lavado:#152436;
-  --bien-lavado:  #122a12;
-  --alerta-lavado:#2e2513;
-  --critico-lav:  #2e1a1a;
-  --sombra: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+
+  --plano:        #060c17;
+  --superficie:   #0e1524;
+  --superficie-2: #172033;
+
+  --tinta:        #f4f2ee;
+  --tinta-2:      #b6bcca;
+  --tinta-3:      #7e8595;
+
+  --borde:        rgba(255, 255, 255, 0.09);
+  --borde-fuerte: #2a3448;
+  --borde-campo:  #56637f;
+  --malla:        #1c2537;
+
+  --acento:       #7aa9ea;
+  --acento-alto:  #9bc0f2;
+  --acento-lavado:#14243f;
+
+  --bien-texto:   #3fce3f;
+  --bien-solido:  #0a7a0a;
+  --bien-lavado:  #10241a;
+  --critico:      #e46a5e;
+  --critico-lav:  #2c1714;
+
+  --sombra: 0 1px 2px rgba(0,0,0,.5), 0 4px 16px rgba(0,0,0,.4);
 }
 
 /* ---------- Base -------------------------------------------------------- */
@@ -109,65 +153,146 @@ h3 { font-size: 1.05rem; }
 /* ---------- Cabecera ---------------------------------------------------- */
 
 .cabecera {
-  position: sticky; top: 0; z-index: 40;
-  background: var(--superficie);
-  border-bottom: 1px solid var(--borde);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background:
+    radial-gradient(120% 180% at 12% 0%, var(--navy-700) 0%, transparent 60%),
+    linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+  border-bottom: 1px solid rgba(246, 192, 96, 0.22);
+  box-shadow: 0 1px 0 rgba(0,0,0,.35);
 }
 
 .cabecera-int {
-  max-width: 1240px; margin: 0 auto;
-  padding: 14px 18px 10px;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 18px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.marca { display: flex; align-items: center; gap: 12px; }
-.marca-icono { font-size: 1.6rem; line-height: 1; }
-.marca-sub { margin: 1px 0 0; font-size: .8rem; color: var(--tinta-3); }
+.marca { display: flex; align-items: center; gap: 13px; min-width: 0; }
+
+.marca-logo {
+  width: auto;
+  height: 46px;
+  display: block;
+  flex: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .5));
+}
+
+.marca h1 {
+  color: #fff;
+  font-size: 1.12rem;
+  letter-spacing: .01em;
+}
+
+.marca-sub {
+  margin: 1px 0 0;
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--oro);
+}
 
 .cabecera-acc { display: flex; align-items: center; gap: 10px; }
 
 .pastilla {
-  font-size: .72rem; font-weight: 600; letter-spacing: .03em;
-  text-transform: uppercase; padding: 4px 9px; border-radius: 999px;
-  background: var(--acento-lavado); color: var(--acento-alto);
-  border: 1px solid var(--borde);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(246, 192, 96, 0.12);
+  color: var(--oro);
+  border: 1px solid rgba(246, 192, 96, 0.35);
 }
 
+/* Botón de sesión: vive sobre el navy, así que se viste como el encabezado. */
 .btn-sesion {
-  display: flex; flex-direction: column; align-items: flex-start;
-  gap: 0; padding: 5px 12px; line-height: 1.25;
-  border: 1px solid var(--borde-fuerte); border-radius: var(--r-sm);
-  background: var(--superficie); font-family: inherit; cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4px 12px;
+  line-height: 1.25;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .12s, border-color .12s;
 }
-.btn-sesion:hover { background: var(--superficie-2); }
-.btn-sesion-rol    { font-size: .82rem; font-weight: 600; color: var(--tinta); }
-.btn-sesion-accion { font-size: .7rem; color: var(--tinta-3); }
-.btn-sesion.is-activa { border-color: var(--acento); background: var(--acento-lavado); }
-.btn-sesion.is-activa .btn-sesion-rol { color: var(--acento-alto); }
+.btn-sesion:hover {
+  background: rgba(246, 192, 96, 0.16);
+  border-color: rgba(246, 192, 96, 0.45);
+}
+.btn-sesion-rol    { font-size: .82rem; font-weight: 600; color: #fff; }
+.btn-sesion-accion { font-size: .7rem; color: rgba(255, 255, 255, 0.62); }
+.btn-sesion.is-activa {
+  background: rgba(246, 192, 96, 0.14);
+  border-color: rgba(246, 192, 96, 0.45);
+}
+.btn-sesion.is-activa .btn-sesion-rol { color: var(--oro); }
 
 .btn-icono {
-  width: 34px; height: 34px; border-radius: var(--r-sm);
-  border: 1px solid var(--borde); background: var(--superficie);
-  color: var(--tinta-2); font-size: 1rem; cursor: pointer;
+  width: 34px; height: 34px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--oro);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .12s, border-color .12s;
 }
-.btn-icono:hover { background: var(--superficie-2); }
+.btn-icono:hover {
+  background: rgba(246, 192, 96, 0.16);
+  border-color: rgba(246, 192, 96, 0.45);
+}
+
+@media (max-width: 560px) {
+  .marca-logo { height: 38px; }
+  .marca h1 { font-size: 1rem; }
+  .marca-sub { font-size: .7rem; }
+}
 
 /* ---------- Pestañas ---------------------------------------------------- */
 
 .pestanas {
-  max-width: 1240px; margin: 0 auto; padding: 0 18px;
-  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 18px;
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 .pestanas::-webkit-scrollbar { display: none; }
 
 .pestana {
-  appearance: none; border: 0; background: none;
-  padding: 10px 14px 12px; font: inherit; font-size: .9rem; font-weight: 500;
-  color: var(--tinta-3); cursor: pointer; white-space: nowrap;
-  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 10px 14px 12px;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.62);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color .12s;
 }
-.pestana:hover { color: var(--tinta); }
-.pestana.is-activa { color: var(--acento); border-bottom-color: var(--acento); font-weight: 600; }
+.pestana:hover { color: #fff; }
+.pestana.is-activa {
+  color: var(--oro);
+  border-bottom-color: var(--oro);
+  font-weight: 600;
+}
 
 .panel { display: none; }
 .panel.is-activa { display: block; animation: aparecer .18s ease; }
@@ -218,7 +343,7 @@ input[type="password"], select, textarea {
   font: inherit; font-size: .92rem;
   color: var(--tinta);
   background: var(--superficie);
-  border: 1px solid var(--borde-fuerte);
+  border: 1px solid var(--borde-campo);
   border-radius: var(--r-sm);
   transition: border-color .12s, box-shadow .12s;
 }
@@ -229,7 +354,7 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--acento);
   box-shadow: 0 0 0 3px var(--acento-lavado);
 }
-input::placeholder, textarea::placeholder { color: var(--tinta-3); opacity: .65; }
+input::placeholder, textarea::placeholder { color: var(--tinta-3); opacity: .7; }
 
 .campo.tiene-error input,
 .campo.tiene-error select { border-color: var(--critico); }
@@ -265,6 +390,13 @@ input::placeholder, textarea::placeholder { color: var(--tinta-3); opacity: .65;
 .btn-primario { background: var(--acento); color: #fff; }
 .btn-primario:hover:not(:disabled) { background: var(--acento-alto); }
 
+/* En modo oscuro el acento es un azul claro: el texto encima debe ser el
+   navy, no blanco, o el botón queda ilegible. */
+:root[data-theme="dark"] .btn-primario { color: var(--navy-900); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primario { color: var(--navy-900); }
+}
+
 .btn-suave { background: var(--superficie); color: var(--tinta-2); border-color: var(--borde-fuerte); }
 .btn-suave:hover:not(:disabled) { background: var(--superficie-2); color: var(--tinta); }
 
@@ -282,7 +414,7 @@ input::placeholder, textarea::placeholder { color: var(--tinta-3); opacity: .65;
 .btn-mini:hover { background: var(--superficie-2); color: var(--tinta); }
 .btn-mini--peligro { color: var(--critico); border-color: var(--critico); }
 .btn-mini--peligro:hover { background: var(--critico-lav); }
-.btn-mini--acento { color: var(--acento-alto); border-color: var(--acento); }
+.btn-mini--acento { color: var(--acento); border-color: var(--acento); }
 .btn-mini--acento:hover { background: var(--acento-lavado); }
 
 /* ---------- Filtros ----------------------------------------------------- */
@@ -300,9 +432,7 @@ input::placeholder, textarea::placeholder { color: var(--tinta-3); opacity: .65;
 
 /* ---------- Resumen de estatus (fichas clicables) ----------------------- */
 
-.resumen-estatus {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
-}
+.resumen-estatus { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 
 .ficha {
   display: flex; flex-direction: column; gap: 1px;
@@ -310,9 +440,14 @@ input::placeholder, textarea::placeholder { color: var(--tinta-3); opacity: .65;
   border: 1px solid var(--borde); background: var(--superficie);
   cursor: pointer; font-family: inherit; text-align: left;
   box-shadow: var(--sombra);
+  transition: background .12s, border-color .12s;
 }
 .ficha:hover { background: var(--superficie-2); }
-.ficha.is-activa { border-color: var(--acento); background: var(--acento-lavado); }
+.ficha.is-activa {
+  border-color: var(--oro-medio);
+  background: var(--superficie);
+  box-shadow: var(--sombra), inset 0 -2px 0 var(--oro-medio);
+}
 .ficha-num { font-size: 1.25rem; font-weight: 600; line-height: 1.1; }
 .ficha-etq { font-size: .74rem; color: var(--tinta-3); }
 
@@ -339,7 +474,7 @@ input::placeholder, textarea::placeholder { color: var(--tinta-3); opacity: .65;
 .kpi-sub { font-size: .78rem; color: var(--tinta-3); margin-top: 2px; }
 
 /* Contexto de participación, no una métrica más. */
-.kpi--contexto { border-left: 3px solid var(--acento); cursor: help; }
+.kpi--contexto { border-left: 3px solid var(--oro-medio); cursor: help; }
 
 /* ---------- Gráficas ---------------------------------------------------- */
 
@@ -417,7 +552,9 @@ input::placeholder, textarea::placeholder { color: var(--tinta-3); opacity: .65;
 .fila-grupo td {
   background: var(--superficie-2);
   font-weight: 600; font-size: .82rem;
+  color: var(--tinta);
   border-bottom: 1px solid var(--borde-fuerte);
+  border-left: 3px solid var(--oro-medio);
   position: sticky; top: 33px;
 }
 .fila-grupo .conteo-grupo { color: var(--tinta-3); font-weight: 400; margin-left: 8px; }
@@ -433,13 +570,13 @@ input::placeholder, textarea::placeholder { color: var(--tinta-3); opacity: .65;
 /* El icono acompaña siempre al color: nunca depende del tono solo. */
 .insignia::before { font-size: .8em; }
 
-.insignia--neutro  { background: var(--superficie-2);   color: var(--tinta-2);     border-color: var(--borde-fuerte); }
+.insignia--neutro  { background: var(--superficie-2);  color: var(--tinta-2); border-color: var(--borde-fuerte); }
 .insignia--neutro::before  { content: '○'; }
-.insignia--proceso { background: var(--acento-lavado);  color: var(--acento-alto); border-color: var(--acento); }
+.insignia--proceso { background: var(--acento-lavado); color: var(--acento); border-color: var(--acento); }
 .insignia--proceso::before { content: '◐'; }
-.insignia--bien    { background: var(--bien-lavado);    color: var(--bien);        border-color: var(--bien); }
+.insignia--bien    { background: var(--bien-lavado);   color: var(--bien-texto); border-color: var(--bien); }
 .insignia--bien::before    { content: '✓'; }
-.insignia--mal     { background: var(--critico-lav);    color: var(--critico);     border-color: var(--critico); }
+.insignia--mal     { background: var(--critico-lav);   color: var(--critico); border-color: var(--critico); }
 .insignia--mal::before     { content: '✕'; }
 
 .insignia-boton { cursor: pointer; font-family: inherit; }
@@ -449,7 +586,7 @@ input::placeholder, textarea::placeholder { color: var(--tinta-3); opacity: .65;
   display: inline-block; font-size: .72rem; font-weight: 600;
   padding: 2px 8px; border-radius: 999px;
 }
-.marca-estado--on  { background: var(--acento-lavado); color: var(--acento-alto); }
+.marca-estado--on  { background: var(--acento-lavado); color: var(--acento); }
 .marca-estado--off { background: var(--superficie-2);  color: var(--tinta-3); }
 
 /* ---------- Diálogos ---------------------------------------------------- */
@@ -459,8 +596,10 @@ input::placeholder, textarea::placeholder { color: var(--tinta-3); opacity: .65;
   background: var(--superficie); color: var(--tinta);
   padding: 22px; width: min(460px, calc(100vw - 32px));
   box-shadow: 0 20px 60px rgba(0,0,0,.28);
+  /* Filo dorado superior: el único adorno de marca fuera del encabezado. */
+  border-top: 3px solid var(--oro-medio);
 }
-.dialogo::backdrop { background: rgba(0,0,0,.42); }
+.dialogo::backdrop { background: rgba(1, 9, 27, .55); }
 .dialogo h3 { margin-bottom: 12px; }
 .dialogo .campo { margin-bottom: 14px; }
 .dialogo-texto { color: var(--tinta-2); font-size: .9rem; margin: 0 0 14px; }
@@ -478,9 +617,9 @@ input::placeholder, textarea::placeholder { color: var(--tinta-3); opacity: .65;
   max-width: calc(100vw - 32px);
 }
 .aviso.is-visible { opacity: 1; transform: translate(-50%, 0); }
-.aviso--ok    { background: var(--bien);    color: #fff; }
-.aviso--error { background: var(--critico); color: #fff; }
-.aviso--info  { background: var(--tinta);   color: var(--superficie); }
+.aviso--ok    { background: var(--bien-solido); color: #fff; }
+.aviso--error { background: var(--critico);   color: #fff; }
+.aviso--info  { background: var(--navy-800);  color: var(--oro); }
 
 /* ---------- Pie --------------------------------------------------------- */
 

@@ -36,12 +36,14 @@ const Charts = (() => {
                   : ['#2a78d6', '#eb6834', '#1baf7a'],
       rampa:  osc ? ['#184f95', '#256abf', '#2a78d6', '#3987e5', '#5598e7', '#6da7ec', '#86b6ef']
                   : ['#86b6ef', '#6da7ec', '#5598e7', '#3987e5', '#2a78d6', '#256abf', '#184f95'],
-      tinta:      osc ? '#ffffff' : '#0b0b0b',
-      tintaSec:   osc ? '#c3c2b7' : '#52514e',
-      apagado:    '#898781',
-      malla:      osc ? '#2c2c2a' : '#e1e0d9',
-      linea:      osc ? '#383835' : '#c3c2b7',
-      superficie: osc ? '#1a1a19' : '#fcfcfb',
+      // Cromo alineado con la identidad: grises fríos emparentados con el
+      // navy del logo, no los grises cálidos por defecto.
+      tinta:      osc ? '#f4f2ee' : '#10141c',
+      tintaSec:   osc ? '#b6bcca' : '#4a5162',
+      apagado:    osc ? '#7e8595' : '#6b7280',
+      malla:      osc ? '#1c2537' : '#e6e2d9',
+      linea:      osc ? '#2a3448' : '#d9d4ca',
+      superficie: osc ? '#0e1524' : '#fffefc',
     };
   }
 
